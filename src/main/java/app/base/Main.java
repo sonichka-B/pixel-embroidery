@@ -9,7 +9,7 @@ import javafx.stage.Stage;
 
 public class Main extends Application {
     ImageManager imageManager = new ImageManager();
-
+    AudioManager audioManager = new AudioManager();
     public static void main(String[] args) {
         Application.launch();
     }
@@ -24,7 +24,7 @@ public class Main extends Application {
         Scene scene = new Scene(root);
         stage.setScene(scene);
         root.setBackground(new Background(imageManager.backgroundImage()));
-
+        audioManager.playAudio();
 
         stage.show();
     }

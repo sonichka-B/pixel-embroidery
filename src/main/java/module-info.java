@@ -1,19 +1,18 @@
 module PixelEmbroidery {
     requires javafx.controls;
     requires javafx.fxml;
+    requires javafx.media;
 
-//    opens app to javafx.fxml;
-//    exports app;
     exports app.create;
-    opens app.create to javafx.fxml;
+    opens app.create to javafx.fxml, javafx.media;
     exports app.base;
-    opens app.base to javafx.fxml;
+    opens app.base to javafx.fxml, javafx.media;
     exports app.tutorial;
-    opens app.tutorial to javafx.fxml;
+    opens app.tutorial to javafx.fxml, javafx.media;
     exports app.settings;
-    opens app.settings to javafx.fxml;
+    opens app.settings to javafx.fxml, javafx.media;
     exports app.data;
-    opens app.data to javafx.fxml;
+    opens app.data to javafx.fxml, javafx.media;
     exports app.create.logic;
-    opens app.create.logic to javafx.fxml;
+    opens app.create.logic to javafx.fxml, javafx.media;
 }
