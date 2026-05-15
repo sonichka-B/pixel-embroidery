@@ -10,6 +10,8 @@ import javafx.stage.Stage;
 public class Main extends Application {
     ImageManager imageManager = new ImageManager();
     AudioManager audioManager = new AudioManager();
+    MenuPanel menuPanel = new MenuPanel();
+    Scene scene;
     public static void main(String[] args) {
         Application.launch();
     }
@@ -20,12 +22,15 @@ public class Main extends Application {
         stage.setHeight(800.0);
         stage.setWidth(1400.0);
         stage.getIcons().add(imageManager.icon());
+
         BorderPane root = new BorderPane();
-        Scene scene = new Scene(root);
+        scene = new Scene(root);
         stage.setScene(scene);
-        root.setBackground(new Background(imageManager.backgroundImage()));
+
         audioManager.playAudio();
 
+        root.setBackground(new Background(imageManager.backgroundImage()));
+        root.setTop(menuPanel.addToolBar());
         stage.show();
     }
 }
