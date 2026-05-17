@@ -1,12 +1,9 @@
 package app.base;
 
 import javafx.scene.control.Button;
-import javafx.scene.control.Separator;
 import javafx.scene.control.ToolBar;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-
-import java.io.InputStream;
 
 public class MenuPanel {
     public ToolBar addToolBar(){
@@ -17,16 +14,19 @@ public class MenuPanel {
         nameIconView.setPreserveRatio(true);
 
         Button mainMenuButton = new Button("Головна");
+        mainMenuButton.setStyle("-fx-font-size: 20px; -fx-padding: 10px;");
         mainMenuButton.setOnAction(actionEvent -> {
             //go to main menu
         });
 
         Button createButton = new Button("Створити");
+        createButton.setStyle("-fx-font-size: 20px; -fx-padding: 10px;");
         createButton.setOnAction(actionEvent -> {
         //go to draw/edit page
         });
 
         Button tutorialButton = new Button("Туторіал");
+        tutorialButton.setStyle("-fx-font-size: 20px; -fx-padding: 10px;");
         tutorialButton.setOnAction(actionEvent -> {
             //open video in front of the main page
         });
@@ -42,8 +42,8 @@ public class MenuPanel {
             //open settings
         });
         ToolBar toolBar = new ToolBar(nameIconView, mainMenuButton, createButton, tutorialButton, settingsButton);
-        toolBar.setStyle("-fx-background-color: #f4f2f2;"
-                + "-fx-spacing: 255;");
+        toolBar.setStyle("-fx-background-color: rgba(14,13,13,0.57);"
+                + "-fx-spacing: 210;");
         return toolBar;
     }
 }

@@ -11,6 +11,7 @@ public class Main extends Application {
     ImageManager imageManager = new ImageManager();
     AudioManager audioManager = new AudioManager();
     MenuPanel menuPanel = new MenuPanel();
+    MainScreen mainScreen = new MainScreen();
     Scene scene;
     public static void main(String[] args) {
         Application.launch();
@@ -23,14 +24,16 @@ public class Main extends Application {
         stage.setWidth(1400.0);
         stage.getIcons().add(imageManager.icon());
 
-        BorderPane root = new BorderPane();
-        scene = new Scene(root);
+        BorderPane mainMenu = new BorderPane();
+        scene = new Scene(mainMenu);
         stage.setScene(scene);
 
         audioManager.playAudio();
 
-        root.setBackground(new Background(imageManager.backgroundImage()));
-        root.setTop(menuPanel.addToolBar());
+        mainMenu.setBackground(new Background(imageManager.backgroundImage()));
+        mainMenu.setTop(menuPanel.addToolBar());
+        mainMenu.setCenter(mainScreen.name());
+
         stage.show();
     }
 }

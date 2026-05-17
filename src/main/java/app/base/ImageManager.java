@@ -12,12 +12,10 @@ public class ImageManager {
         return new Image(iconStream);
     }
     public BackgroundImage backgroundImage(){
-        InputStream backgroundStream = getClass().getResourceAsStream("/images/base-background.jpg");
+        InputStream backgroundStream = getClass().getResourceAsStream("/images/base-background.png");
         Image backgroundImage = new Image(backgroundStream);
         return new BackgroundImage(backgroundImage,
                 BackgroundRepeat.NO_REPEAT,BackgroundRepeat.NO_REPEAT,
                 BackgroundPosition.DEFAULT, new BackgroundSize(1.0,1.0, true,true,true,true));
     }
-
-
 }
