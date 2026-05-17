@@ -4,7 +4,13 @@ import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 
 public class AudioManager {
+    private static AudioManager audioManager;
     private MediaPlayer mediaPlayer;
+
+    public static AudioManager getAudioManager(){
+        if (audioManager == null){audioManager = new AudioManager();}
+        return audioManager;
+    }
 
     public void playAudio(){
         try {

@@ -9,7 +9,6 @@ import javafx.stage.Stage;
 
 public class Main extends Application {
     ImageManager imageManager = new ImageManager();
-    AudioManager audioManager = new AudioManager();
     MenuPanel menuPanel = new MenuPanel();
     MainScreen mainScreen = new MainScreen();
     Scene scene;
@@ -28,7 +27,7 @@ public class Main extends Application {
         scene = new Scene(mainMenu);
         stage.setScene(scene);
 
-        audioManager.playAudio();
+        AudioManager.getAudioManager().playAudio();
 
         mainMenu.setBackground(new Background(imageManager.backgroundImage()));
         mainMenu.setTop(menuPanel.addToolBar());
