@@ -1,4 +1,39 @@
 package app.create.logic;
 
+import app.create.ColorPanel;
+import app.create.GridCanvas;
+import app.data.EmbroideryGrid;
+
 public class DrawController {
+    private final EmbroideryGrid embroideryGrid;
+    private final GridCanvas gridCanvas;
+    private final ColorPanel colorPanel;
+
+    public DrawController(EmbroideryGrid embroideryGrid, GridCanvas gridCanvas, ColorPanel colorPanel) {
+        this.embroideryGrid = embroideryGrid;
+        this.gridCanvas = gridCanvas;
+        this.colorPanel = colorPanel;
+
+        setupMouse();
+    }
+    public void setupMouse(){
+        gridCanvas.setOnMouseClicked(mouseEvent -> {
+            drawProcessor(mouseEvent.getX(), mouseEvent.getY());});
+
+        gridCanvas.setOnMouseDragged(mouseEvent -> {
+            double mouseX = mouseEvent.getX();
+            double mouseY = mouseEvent.getY();
+
+            if (mouseX >= 0 && mouseX < gridCanvas.getWidth() &&
+                    mouseY >= 0 && mouseY < gridCanvas.getHeight()) {
+                drawProcessor(mouseX, mouseY);
+            }});
+    }
+
+    public void drawProcessor(double mouseX, double mouseY){
+        int x = gridCanvas.getX(mouseX);
+        int y = gridCanvas.getY(mouseY);
+        embroideryGrid.setPixel(x, y,colorPanel.getCurrentColor());
+        gridCanvas.paint();
+    }
 }

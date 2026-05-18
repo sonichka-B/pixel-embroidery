@@ -2,6 +2,7 @@ package app.create;
 
 import app.base.ImageManager;
 import app.base.MenuPanel;
+import app.create.logic.DrawController;
 import app.data.EmbroideryGrid;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.layout.Background;
@@ -46,6 +47,8 @@ public class CreateScreen {
 //        mainBox.setBottom();
         mainBox.setLeft(colorPanel.addColorPanel());
 //        mainBox.setRight();
+
+        new DrawController(embroideryGrid, gridCanvas, colorPanel);
         return mainBox;
     }
 }

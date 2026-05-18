@@ -12,6 +12,11 @@ import javafx.scene.shape.Rectangle;
 public class ColorPanel {
     private final static double cell_Size = 30.0;
     private Rectangle currentCell = null;
+    private Color currentColor = Color.BLACK;
+
+    public Color getCurrentColor() {
+        return currentColor;
+    }
 
     public VBox addColorPanel(){
         VBox mainBox = new VBox(20);
@@ -25,12 +30,12 @@ public class ColorPanel {
         Button eraser = new Button("Гумка");
         eraser.setStyle("-fx-font-size: 30px;-fx-padding: 5px;");
         eraser.setOnAction(e -> {
-            //замалювати потрібну клітинку білим(колір полотна)
-            // drawController.setCurrentColor(Color.WHITE);
             if(currentCell!= null){
                 currentCell.setStroke(Color.DARKGRAY);
                 currentCell.setStrokeWidth(1.0);
                 currentCell = null;
+
+                currentColor = Color.WHITE;
             }
         });
 
@@ -66,7 +71,7 @@ public class ColorPanel {
                 cell.setStrokeWidth(3.0);
                 currentCell = cell;
 
-                // drawController.setCurrentColor(color);
+                currentColor = color;
             });
 
             grid.getChildren().add(cell);
