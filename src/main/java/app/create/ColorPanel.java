@@ -48,8 +48,8 @@ public class ColorPanel {
        grid.setPrefTileWidth(cell_Size);
 
         Color[] colors = {Color.PINK, Color.RED, Color.ORANGE, Color.YELLOW,
-                        Color.GREEN, Color.BLUE, Color.DARKBLUE, Color.PURPLE,
-                        Color.WHITE, Color.GRAY, Color.BLACK, Color.BROWN};
+                        Color.GREEN, Color.BLUE, Color.DARKBLUE, Color.MEDIUMPURPLE,
+                        Color.LIGHTGRAY, Color.GRAY, Color.BLACK, Color.BROWN};
 
         for (Color color: colors){
             Rectangle cell = new Rectangle(cell_Size,cell_Size);

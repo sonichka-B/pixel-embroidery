@@ -6,11 +6,12 @@ public class EmbroideryGrid {
     private final Color [][] grid;
     private final int rows;
     private final int cols;
-    private final static int MAX= 25;
+    private final static int MAX= 30;
+    private final static int MIN= 1;
 
     public EmbroideryGrid(int rows, int cols){
-        if (rows>20 || cols>20 || rows<1 || cols<1){
-            throw new IllegalArgumentException("кількість клітинок не може бути більше 20 або менше 1!");
+        if (rows>MAX || cols>MAX || rows<MIN || cols<MIN){
+            throw new IllegalArgumentException("кількість клітинок не може бути більше" + MAX+ " або менше "+MIN+"!");
         }
         this.rows = rows;
         this.cols = cols;

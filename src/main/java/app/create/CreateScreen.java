@@ -2,6 +2,7 @@ package app.create;
 
 import app.base.ImageManager;
 import app.base.MenuPanel;
+import app.data.EmbroideryGrid;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BorderPane;
@@ -11,6 +12,9 @@ public class CreateScreen {
 //    private MenuPanel menuPanel;
     private ImageManager imageManager;
     private ColorPanel colorPanel;
+    private GridCanvas gridCanvas;
+    private  EmbroideryGrid embroideryGrid;
+    private static int DEFAULT_GRID_SIZE = 30;
 
     public BorderPane createWindow(){
         BorderPane mainBox = new BorderPane();
@@ -21,8 +25,10 @@ public class CreateScreen {
         imageManager = new ImageManager();
         mainBox.setBackground(new Background(imageManager.createBackgroundImage()));
 
-        colorPanel = new ColorPanel();
+        embroideryGrid = new EmbroideryGrid(DEFAULT_GRID_SIZE,DEFAULT_GRID_SIZE);
+        gridCanvas = new GridCanvas(embroideryGrid);
 
+        colorPanel = new ColorPanel();
 //        ToggleButton hideColorPanel = new ToggleButton("Сховати палітру");
 //        hideColorPanel.setOnAction(actionEvent -> {
 //            if(hideColorPanel.isSelected()){
@@ -36,7 +42,7 @@ public class CreateScreen {
 //            }
 //        });
 
-//        mainBox.setCenter();
+        mainBox.setCenter(gridCanvas);
 //        mainBox.setBottom();
         mainBox.setLeft(colorPanel.addColorPanel());
 //        mainBox.setRight();
