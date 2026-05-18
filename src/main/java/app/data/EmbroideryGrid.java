@@ -1,4 +1,50 @@
 package app.data;
-//save array of all cells
+
+import javafx.scene.paint.Color;
+
 public class EmbroideryGrid {
+    private final Color [][] grid;
+    private final int rows;
+    private final int cols;
+    private final static int MAX= 25;
+
+    public EmbroideryGrid(int rows, int cols){
+        if (rows>20 || cols>20 || rows<1 || cols<1){
+            throw new IllegalArgumentException("кількість клітинок не може бути більше 20 або менше 1!");
+        }
+        this.rows = rows;
+        this.cols = cols;
+        this.grid = new Color[rows][cols];
+        clearGrid();
+    }
+
+    public int getRows() {
+        return rows;
+    }
+
+    public int getCols() {
+        return cols;
+    }
+
+    public void setPixel(int x, int y, Color color){
+        if(isValidCoordinate(x,y)){
+            grid[x][y] = color;
+        }
+    }
+    public Color getPixel(int x, int y){
+        if(isValidCoordinate(x,y)){
+            return grid[x][y];
+        }
+        return Color.WHITE;
+    }
+    private boolean isValidCoordinate(int x, int y){
+        return x>=0 && x<cols && y>=0 && y<rows;
+    }
+    public void clearGrid(){
+        for (int i =0; i<cols; i++){
+            for (int j =0; j<rows; j++){
+                grid[i][j] = Color.WHITE;
+            }
+        }
+    }
 }
