@@ -30,7 +30,7 @@ public class Main extends Application {
         AudioManager.getAudioManager().playAudio();
 
         mainMenu.setBackground(new Background(imageManager.backgroundImage()));
-        mainMenu.setTop(menuPanel.addToolBar());
+        mainMenu.setTop(menuPanel.addToolBar(scene));
         mainMenu.setCenter(mainScreen.name());
 
         stage.show();

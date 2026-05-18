@@ -1,5 +1,6 @@
 package app.base;
 
+import app.create.CreateScreen;
 import app.settings.SettingsScreen;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -7,26 +8,27 @@ import javafx.scene.control.ToolBar;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 public class MenuPanel {
     private SettingsScreen settingsScreen;
-    public ToolBar addToolBar(){
+    private CreateScreen createScreen;
+
+    public ToolBar addToolBar(Scene mainMenuScene){
         Image nameIcon = new Image(getClass().getResourceAsStream("/images/name-icon.png"));
         ImageView nameIconView = new ImageView(nameIcon);
         nameIconView.setFitWidth(50.0);
         nameIconView.setFitHeight(50.0);
         nameIconView.setPreserveRatio(true);
 
-        ToolBar toolBar = new ToolBar(nameIconView, mainMenu(), create(), tutorial(), settings());
+        ToolBar toolBar = new ToolBar(nameIconView, mainMenu(mainMenuScene), create(mainMenuScene), tutorial(), settings());
         toolBar.setStyle("-fx-background-color: rgba(14,13,13,0.57);"
                 + "-fx-spacing: 210;");
         return toolBar;
     }
 
-    private Button mainMenu(){
+    private Button mainMenu(Scene mainMenuScene){
         Button mainMenuButton = new Button("Головна");
         mainMenuButton.setStyle("-fx-font-size: 20px; -fx-padding: 10px;");
         mainMenuButton.setOnAction(actionEvent -> {
@@ -34,11 +36,13 @@ public class MenuPanel {
         });
         return mainMenuButton;
     }
-    private Button create(){
+    private Button create(Scene mainMenuScene){
         Button createButton = new Button("Створити");
         createButton.setStyle("-fx-font-size: 20px; -fx-padding: 10px;");
         createButton.setOnAction(actionEvent -> {
-            //go to draw/edit page
+            createScreen = new CreateScreen();
+            BorderPane root = createScreen.createWindow();
+            mainMenuScene.setRoot(root);
         });
         return createButton;
     }
