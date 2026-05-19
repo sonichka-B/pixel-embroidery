@@ -9,8 +9,8 @@ public class DrawController {
     private final GridCanvas gridCanvas;
     private final ColorPanel colorPanel;
     private final PatternProcessor patternProcessor;
-    public boolean horizontalSwitch;
-    public boolean verticalSwitch;
+    public static boolean horizontalSwitch;
+    public static boolean verticalSwitch;
 
     public DrawController(EmbroideryGrid embroideryGrid, GridCanvas gridCanvas, ColorPanel colorPanel) {
         this.embroideryGrid = embroideryGrid;

@@ -1,7 +1,9 @@
 package app.create;
 
+import app.create.logic.DrawController;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.Separator;
 import javafx.scene.layout.VBox;
@@ -20,21 +22,27 @@ public class TechniquePanel {
         main.getChildren().addAll(symmetryLabel, new Separator(), horizontal(), vertical(), new Separator(), duplicate());
         return main;
     }
-//checkbox instead of button
-    private Button horizontal(){
-        Button horSym = new Button("Горизонтальна");
-        horSym.setStyle("-fx-font-size: 30px;-fx-padding: 5px;");
-        horSym.setOnAction(actionEvent -> {
 
+    private CheckBox horizontal(){
+        CheckBox horSym = new CheckBox("Горизонтальна");
+        horSym.setStyle("-fx-font-size: 30px;-fx-padding: 5px;-fx-text-fill: white;");
+        horSym.setOnAction(actionEvent -> {
+            if(horSym.isSelected())
+                DrawController.horizontalSwitch = true;
+            else
+                DrawController.horizontalSwitch = false;
         });
         return horSym;
     }
 
-    private Button vertical(){
-        Button verSym = new Button("Вертикальна");
-        verSym.setStyle("-fx-font-size: 30px;-fx-padding: 5px;");
+    private CheckBox vertical(){
+        CheckBox verSym = new CheckBox("Вертикальна");
+        verSym.setStyle("-fx-font-size: 30px;-fx-padding: 5px;-fx-text-fill: white;");
         verSym.setOnAction(actionEvent -> {
-
+            if(verSym.isSelected())
+                DrawController.verticalSwitch = true;
+            else
+                DrawController.verticalSwitch = false;
         });
         return verSym;
     }
