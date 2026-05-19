@@ -4,13 +4,12 @@ import app.base.ImageManager;
 import app.base.MenuPanel;
 import app.create.logic.DrawController;
 import app.data.EmbroideryGrid;
-import javafx.scene.control.ToggleButton;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.VBox;
 
 public class CreateScreen {
 //    private MenuPanel menuPanel;
+    private ControlPanel controlPanel;
     private ImageManager imageManager;
     private TechniquePanel techniquePanel;
     private ColorPanel colorPanel;
@@ -20,37 +19,21 @@ public class CreateScreen {
 
     public BorderPane createWindow(){
         BorderPane mainBox = new BorderPane();
-        //add toolbar on top
 //        menuPanel=new MenuPanel();
-//        mainBox.setTop(menuPanel.addToolBar());
-
+        colorPanel = new ColorPanel();
+        techniquePanel = new TechniquePanel();
+        embroideryGrid = new EmbroideryGrid(DEFAULT_GRID_SIZE,DEFAULT_GRID_SIZE);
+        gridCanvas = new GridCanvas(embroideryGrid);
+        new DrawController(embroideryGrid, gridCanvas, colorPanel);
+        controlPanel = new ControlPanel(embroideryGrid, gridCanvas);
         imageManager = new ImageManager();
         mainBox.setBackground(new Background(imageManager.createBackgroundImage()));
 
-        embroideryGrid = new EmbroideryGrid(DEFAULT_GRID_SIZE,DEFAULT_GRID_SIZE);
-        gridCanvas = new GridCanvas(embroideryGrid);
-
-        colorPanel = new ColorPanel();
-//        ToggleButton hideColorPanel = new ToggleButton("Сховати палітру");
-//        hideColorPanel.setOnAction(actionEvent -> {
-//            if(hideColorPanel.isSelected()){
-//                hideColorPanel.setText("Показати палітру");
-//                colorPanel.addColorPanel().setVisible(false);
-//                colorPanel.addColorPanel().setManaged(false);
-//            }else{
-//                hideColorPanel.setText("Сховати палітру");
-//                colorPanel.addColorPanel().setVisible(true);
-//                colorPanel.addColorPanel().setManaged(true);
-//            }
-//        });
-        techniquePanel = new TechniquePanel();
-
+//        mainBox.setTop(menuPanel.addToolBar());
         mainBox.setCenter(gridCanvas);
-//        mainBox.setBottom();
+        mainBox.setBottom(controlPanel.addControlPanel());
         mainBox.setLeft(colorPanel.addColorPanel());
         mainBox.setRight(techniquePanel.addTechniquePanel());
-
-        new DrawController(embroideryGrid, gridCanvas, colorPanel);
         return mainBox;
     }
 }
