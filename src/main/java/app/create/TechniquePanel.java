@@ -13,30 +13,30 @@ public class TechniquePanel {
         main.setStyle("-fx-background-color: rgba(14,13,13,0.57); -fx-padding: 10px;");
         main.setAlignment(Pos.CENTER);
 
-        Label semetryLabel = new Label("Симетрія");
-        semetryLabel.setAlignment(Pos.CENTER);
-        semetryLabel.setStyle("-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: white;");
+        Label symmetryLabel = new Label("Симетрія");
+        symmetryLabel.setAlignment(Pos.CENTER);
+        symmetryLabel.setStyle("-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: white;");
 
-        main.getChildren().addAll(semetryLabel, new Separator(), horizontal(), vertical(), new Separator(), duplicate());
+        main.getChildren().addAll(symmetryLabel, new Separator(), horizontal(), vertical(), new Separator(), duplicate());
         return main;
     }
-
+//checkbox instead of button
     private Button horizontal(){
-        Button horSem = new Button("Горизонтальна");
-        horSem.setStyle("-fx-font-size: 30px;-fx-padding: 5px;");
-        horSem.setOnAction(actionEvent -> {
+        Button horSym = new Button("Горизонтальна");
+        horSym.setStyle("-fx-font-size: 30px;-fx-padding: 5px;");
+        horSym.setOnAction(actionEvent -> {
 
         });
-        return horSem;
+        return horSym;
     }
 
     private Button vertical(){
-        Button verSem = new Button("Вертикальна");
-        verSem.setStyle("-fx-font-size: 30px;-fx-padding: 5px;");
-        verSem.setOnAction(actionEvent -> {
+        Button verSym = new Button("Вертикальна");
+        verSym.setStyle("-fx-font-size: 30px;-fx-padding: 5px;");
+        verSym.setOnAction(actionEvent -> {
 
         });
-        return verSem;
+        return verSym;
     }
 
     private Button duplicate(){

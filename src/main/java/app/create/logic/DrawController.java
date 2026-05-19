@@ -8,11 +8,15 @@ public class DrawController {
     private final EmbroideryGrid embroideryGrid;
     private final GridCanvas gridCanvas;
     private final ColorPanel colorPanel;
+    private final PatternProcessor patternProcessor;
+    public boolean horizontalSwitch;
+    public boolean verticalSwitch;
 
     public DrawController(EmbroideryGrid embroideryGrid, GridCanvas gridCanvas, ColorPanel colorPanel) {
         this.embroideryGrid = embroideryGrid;
         this.gridCanvas = gridCanvas;
         this.colorPanel = colorPanel;
+        this.patternProcessor = new PatternProcessor(embroideryGrid);
 
         setupMouse();
     }
@@ -34,6 +38,10 @@ public class DrawController {
         int x = gridCanvas.getX(mouseX);
         int y = gridCanvas.getY(mouseY);
         embroideryGrid.setPixel(x, y,colorPanel.getCurrentColor());
+
+        if(horizontalSwitch) patternProcessor.applyHorizontalSymmetry(x,y,colorPanel.getCurrentColor());
+        if(verticalSwitch)patternProcessor.applyVerticalSymmetry(x, y, colorPanel.getCurrentColor());
+
         gridCanvas.paint();
     }
 }
