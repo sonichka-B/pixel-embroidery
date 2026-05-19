@@ -12,6 +12,7 @@ import javafx.scene.layout.VBox;
 public class CreateScreen {
 //    private MenuPanel menuPanel;
     private ImageManager imageManager;
+    private TechniquePanel techniquePanel;
     private ColorPanel colorPanel;
     private GridCanvas gridCanvas;
     private  EmbroideryGrid embroideryGrid;
@@ -42,11 +43,12 @@ public class CreateScreen {
 //                colorPanel.addColorPanel().setManaged(true);
 //            }
 //        });
+        techniquePanel = new TechniquePanel();
 
         mainBox.setCenter(gridCanvas);
 //        mainBox.setBottom();
         mainBox.setLeft(colorPanel.addColorPanel());
-//        mainBox.setRight();
+        mainBox.setRight(techniquePanel.addTechniquePanel());
 
         new DrawController(embroideryGrid, gridCanvas, colorPanel);
         return mainBox;
