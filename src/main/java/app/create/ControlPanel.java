@@ -2,6 +2,7 @@ package app.create;
 
 import app.base.ImageManager;
 import app.data.EmbroideryGrid;
+import app.data.FileIOManager;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -19,6 +20,7 @@ public class ControlPanel {
     private ImageManager imageManager;
     private EmbroideryGrid grid;
     private GridCanvas gridCanvas;
+    private FileIOManager fileIOManager;
 
     public ControlPanel(EmbroideryGrid grid, GridCanvas gridCanvas){
         this.grid = grid;
@@ -38,7 +40,8 @@ public class ControlPanel {
         Button saveB = new Button("Зберегти");
         saveB.setStyle("-fx-font-size: 30px;-fx-padding: 5px;");
         saveB.setOnAction(actionEvent -> {
-
+            fileIOManager =  new FileIOManager();
+            fileIOManager.saveFile(grid, gridCanvas);
         });
         return saveB;
     }
@@ -47,7 +50,8 @@ public class ControlPanel {
         Button openB = new Button("Відкрити");
         openB.setStyle("-fx-font-size: 30px;-fx-padding: 5px;");
         openB.setOnAction(actionEvent -> {
-
+            fileIOManager =  new FileIOManager();
+            fileIOManager.loadFile(grid, gridCanvas);
         });
         return openB;
     }

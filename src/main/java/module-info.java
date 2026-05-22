@@ -2,6 +2,7 @@ module PixelEmbroidery {
     requires javafx.controls;
     requires javafx.fxml;
     requires javafx.media;
+    requires java.desktop;
 
     exports app.create;
     opens app.create to javafx.fxml, javafx.media;
