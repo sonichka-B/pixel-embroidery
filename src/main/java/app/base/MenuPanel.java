@@ -2,6 +2,7 @@ package app.base;
 
 import app.create.CreateScreen;
 import app.settings.SettingsScreen;
+import app.tutorial.TutorialScreen;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -18,7 +19,7 @@ import java.util.Optional;
 
 public class MenuPanel {
     private SettingsScreen settingsScreen;
-    private ImageManager imageManager;
+    private TutorialScreen tutorialScreen;
     private SceneManager sceneManager;
 
     public MenuPanel(SceneManager sceneManager){
@@ -77,7 +78,14 @@ public class MenuPanel {
         Button tutorialButton = new Button("Туторіал");
         tutorialButton.setStyle("-fx-font-size: 20px; -fx-padding: 10px;");
         tutorialButton.setOnAction(actionEvent -> {
-            //open video in front of the main page
+            tutorialScreen = new TutorialScreen();
+            BorderPane root = tutorialScreen.tutorialWindow();
+            Scene setScene = new Scene(root);
+            Stage setStage = new Stage();
+            setStage.setTitle("Туторіал");
+            setStage.setScene(setScene);
+            setStage.initModality(Modality.APPLICATION_MODAL); //enable action in main window unless you close settings window
+            setStage.show();
         });
         return tutorialButton;
     }
