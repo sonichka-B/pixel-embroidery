@@ -6,15 +6,15 @@ import app.data.FileIOManager;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.ButtonBar;
-import javafx.scene.control.Label;
+import javafx.scene.control.*;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+
+import java.util.Optional;
 
 public class ControlPanel {
     private ImageManager imageManager;
@@ -60,53 +60,16 @@ public class ControlPanel {
         Button deleteB = new Button("Видалити");
         deleteB.setStyle("-fx-font-size: 30px;-fx-padding: 5px;");
         deleteB.setOnAction(actionEvent -> {
-            Stage delStage = new Stage();
-            Scene delScene = new Scene(deleteWindow(delStage));
-            delStage.setTitle("Видалити(очистити) полотно");
-            delStage.setScene(delScene);
-            delStage.initModality(Modality.APPLICATION_MODAL);
-            delStage.show();
+            Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+            alert.setTitle("Видалити(очистити) полотно");
+            alert.setHeaderText("Ви впевнені, що хочете видалити(очистити) полотно?");
+            alert.setContentText("Натисніть 'так' - для підтвердження або 'ні' - для скасування.");
+            Optional<ButtonType> result = alert.showAndWait();
+            if(result.isPresent() && result.get() == ButtonType.OK){
+                grid.clearGrid();
+                gridCanvas.paint();
+            }
         });
         return deleteB;
-    }
-
-    private BorderPane deleteWindow(Stage stage){
-        BorderPane box = new BorderPane();
-        imageManager = new ImageManager();
-        box.setBackground(new Background(imageManager.settingsBackground()));
-
-        Label text = new Label("Ви впевнені, що хочете видалити(очистити) полотно?");
-        text.setStyle("-fx-text-fill: black; -fx-font-size: 30px; -fx-padding: 10px;");
-
-        Label textHint = new Label("Натисніть 'так' - для підтвердження або 'ні' - для скасування.");
-        textHint.setStyle("-fx-text-fill: black; -fx-font-size: 20px; -fx-padding: 10px;");
-
-        VBox textBox = new VBox(10);
-        textBox.setAlignment(Pos.CENTER);
-        textBox.getChildren().addAll(text, textHint);
-
-        ButtonBar buttonBar = new ButtonBar();
-        buttonBar.setPadding(new Insets(0, 20.0, 20.0, 0));
-        Button yesButton = new Button("Так");
-        yesButton.setStyle("-fx-font-size: 20px;");
-        yesButton.setOnAction(actionEvent -> {
-            grid.clearGrid();
-            gridCanvas.paint();
-            stage.close();
-        });
-        ButtonBar.setButtonData(yesButton, ButtonBar.ButtonData.YES);
-
-        Button noButton = new Button("Ні");
-        noButton.setStyle("-fx-font-size: 20px;");
-        noButton.setOnAction(actionEvent -> {
-            stage.close();
-        });
-        ButtonBar.setButtonData(noButton, ButtonBar.ButtonData.NO);
-
-        buttonBar.getButtons().addAll(yesButton, noButton);
-
-        box.setCenter(textBox);
-        box.setBottom(buttonBar);
-        return box;
     }
 }

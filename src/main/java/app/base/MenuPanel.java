@@ -5,10 +5,7 @@ import app.settings.SettingsScreen;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.ButtonBar;
-import javafx.scene.control.Label;
-import javafx.scene.control.ToolBar;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Background;
@@ -16,6 +13,8 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+
+import java.util.Optional;
 
 public class MenuPanel {
     private SettingsScreen settingsScreen;
@@ -54,11 +53,15 @@ public class MenuPanel {
         Button mainMenuButton = new Button("Головна");
         mainMenuButton.setStyle("-fx-font-size: 20px; -fx-padding: 10px;");
         mainMenuButton.setOnAction(actionEvent -> {
-            Stage warnStage  =  new Stage();
-            warnStage.setScene(new Scene(warningWindow(warnStage)));
-            warnStage.setTitle("Перейти до головної сторінки");
-            warnStage.initModality(Modality.APPLICATION_MODAL);
-            warnStage.show();
+            Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+            alert.setTitle("Перейти до головної сторінки");
+            alert.setHeaderText("Ви впевнені, що хочете перейти на головну сторінку та закрити режим створення орнаменту?");
+            alert.setContentText("(орнамент не збережеться!) \n Натисніть 'так' - для підтвердження або 'ні' - для скасування.");
+            Optional<ButtonType> result = alert.showAndWait();
+            if(result.isPresent() && result.get() == ButtonType.OK){
+                sceneManager.switchToMain();
+            }
+
         });
         return mainMenuButton;
     }
@@ -98,47 +101,5 @@ public class MenuPanel {
             setStage.show();
         });
         return settingsButton;
-    }
-
-    private BorderPane warningWindow(Stage stage){
-        BorderPane box = new BorderPane();
-        imageManager = new ImageManager();
-        box.setBackground(new Background(imageManager.settingsBackground()));
-
-        Label text = new Label("Ви впевнені, що хочете перейти на головну сторінку та закрити режим створення орнаменту?");
-        text.setStyle("-fx-text-fill: black; -fx-font-size: 20px; -fx-padding: 20px;");
-
-        Label warn = new Label( "(орнамент не збережеться!)");
-        warn.setStyle("-fx-text-fill: red; -fx-font-size: 30px; -fx-padding: 10px; -fx-font-weight: bold;");
-
-        Label textHint = new Label("Натисніть 'так' - для підтвердження або 'ні' - для скасування.");
-        textHint.setStyle("-fx-text-fill: black; -fx-font-size: 20px; -fx-padding: 10px;");
-
-        VBox textBox = new VBox(10);
-        textBox.setAlignment(Pos.CENTER);
-        textBox.getChildren().addAll(text, warn, textHint);
-
-        ButtonBar buttonBar = new ButtonBar();
-        buttonBar.setPadding(new Insets(0, 20.0, 20.0, 0));
-        Button yesButton = new Button("Так");
-        yesButton.setStyle("-fx-font-size: 20px;");
-        yesButton.setOnAction(actionEvent -> {
-            sceneManager.switchToMain();
-            stage.close();
-        });
-        ButtonBar.setButtonData(yesButton, ButtonBar.ButtonData.YES);
-
-        Button noButton = new Button("Ні");
-        noButton.setStyle("-fx-font-size: 20px;");
-        noButton.setOnAction(actionEvent -> {
-            stage.close();
-        });
-        ButtonBar.setButtonData(noButton, ButtonBar.ButtonData.NO);
-
-        buttonBar.getButtons().addAll(yesButton, noButton);
-
-        box.setCenter(textBox);
-        box.setBottom(buttonBar);
-        return box;
     }
 }
