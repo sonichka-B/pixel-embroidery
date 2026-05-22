@@ -2,16 +2,15 @@ package app.base;
 
 import javafx.application.Application;
 import javafx.scene.Scene;
-import javafx.scene.layout.Background;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
 
 public class Main extends Application {
-    ImageManager imageManager = new ImageManager();
-    MenuPanel menuPanel = new MenuPanel();
-    MainScreen mainScreen = new MainScreen();
-    Scene scene;
+    MainScreen mainScreen;
+    private ImageManager imageManager;
+    private Scene scene;
+
     public static void main(String[] args) {
         Application.launch();
     }
@@ -21,18 +20,20 @@ public class Main extends Application {
         stage.setTitle("Ukrainian embroidery application | Bordachenko Sofiia");
         stage.setHeight(800.0);
         stage.setWidth(1400.0);
+
+        imageManager = new ImageManager();
         stage.getIcons().add(imageManager.icon());
 
-        BorderPane mainMenu = new BorderPane();
-        scene = new Scene(mainMenu);
+        scene = new Scene(currentScene());
         stage.setScene(scene);
 
         AudioManager.getAudioManager().playAudio();
 
-        mainMenu.setBackground(new Background(imageManager.backgroundImage()));
-        mainMenu.setTop(menuPanel.addToolBar(scene));
-        mainMenu.setCenter(mainScreen.name());
-
         stage.show();
+    }
+
+    private BorderPane currentScene(){
+       BorderPane borderPane = new BorderPane();
+       return  borderPane;
     }
 }

@@ -1,15 +1,34 @@
 package app.base;
 
 import javafx.geometry.Pos;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.TextAlignment;
+import javafx.stage.Stage;
 
 public class MainScreen {
+    private ImageManager imageManager;
+    private MenuPanel menuPanel;
 
+    public BorderPane showMainScreen(){
+        BorderPane mainMenu = new BorderPane();
+
+        imageManager = new ImageManager();
+        menuPanel = new MenuPanel();
+
+        mainMenu.setBackground(new Background(imageManager.backgroundImage()));
+//        mainMenu.setTop(menuPanel.addToolBar());
+        mainMenu.setCenter(name());
+
+
+        return  mainMenu;
+    }
     public Label appName(){
         Label n1 = new Label("Піксельна Вишивка");
         n1.setFont(Font.font("Arial", 70.0));
