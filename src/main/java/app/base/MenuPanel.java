@@ -14,35 +14,50 @@ import javafx.stage.Stage;
 public class MenuPanel {
     private SettingsScreen settingsScreen;
     private CreateScreen createScreen;
+    private MainScreen mainScreen;
+    private SceneManager sceneManager;
 
-    public ToolBar addToolBar(Scene mainMenuScene){
+    public MenuPanel(SceneManager sceneManager){
+        this.sceneManager = sceneManager;
+    }
+    public ToolBar addToolBar(){
         Image nameIcon = new Image(getClass().getResourceAsStream("/images/name-icon.png"));
         ImageView nameIconView = new ImageView(nameIcon);
         nameIconView.setFitWidth(50.0);
         nameIconView.setFitHeight(50.0);
         nameIconView.setPreserveRatio(true);
 
-        ToolBar toolBar = new ToolBar(nameIconView, mainMenu(mainMenuScene), create(mainMenuScene), tutorial(), settings());
+        ToolBar toolBar = new ToolBar(nameIconView, create(), tutorial(), settings());
         toolBar.setStyle("-fx-background-color: rgba(14,13,13,0.57);"
-                + "-fx-spacing: 210;");
+                + "-fx-spacing: 330;");
+        return toolBar;
+    }
+    public ToolBar createToolBar(){
+        Image nameIcon = new Image(getClass().getResourceAsStream("/images/name-icon.png"));
+        ImageView nameIconView = new ImageView(nameIcon);
+        nameIconView.setFitWidth(50.0);
+        nameIconView.setFitHeight(50.0);
+        nameIconView.setPreserveRatio(true);
+
+        ToolBar toolBar = new ToolBar(nameIconView, mainMenu(), tutorial(), settings());
+        toolBar.setStyle("-fx-background-color: rgba(14,13,13,0.57);"
+                + "-fx-spacing: 330;");
         return toolBar;
     }
 
-    private Button mainMenu(Scene mainMenuScene){
+    private Button mainMenu(){
         Button mainMenuButton = new Button("Головна");
         mainMenuButton.setStyle("-fx-font-size: 20px; -fx-padding: 10px;");
         mainMenuButton.setOnAction(actionEvent -> {
-            //go to main menu
+            sceneManager.switchToMain();
         });
         return mainMenuButton;
     }
-    private Button create(Scene mainMenuScene){
+    private Button create(){
         Button createButton = new Button("Створити");
         createButton.setStyle("-fx-font-size: 20px; -fx-padding: 10px;");
         createButton.setOnAction(actionEvent -> {
-            createScreen = new CreateScreen();
-            BorderPane root = createScreen.createWindow();
-            mainMenuScene.setRoot(root);
+            sceneManager.switchToCreate();
         });
         return createButton;
     }

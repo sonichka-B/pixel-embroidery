@@ -15,17 +15,20 @@ import javafx.stage.Stage;
 public class MainScreen {
     private ImageManager imageManager;
     private MenuPanel menuPanel;
+    private SceneManager sceneManager;
 
+    public MainScreen(SceneManager sceneManager){
+        this.sceneManager = sceneManager;
+    }
     public BorderPane showMainScreen(){
         BorderPane mainMenu = new BorderPane();
 
         imageManager = new ImageManager();
-        menuPanel = new MenuPanel();
+        menuPanel = new MenuPanel(sceneManager);
 
         mainMenu.setBackground(new Background(imageManager.backgroundImage()));
-//        mainMenu.setTop(menuPanel.addToolBar());
+        mainMenu.setTop(menuPanel.addToolBar());
         mainMenu.setCenter(name());
-
 
         return  mainMenu;
     }

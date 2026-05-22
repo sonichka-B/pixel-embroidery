@@ -1,5 +1,6 @@
 package app.base;
 
+import app.create.CreateScreen;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
@@ -7,9 +8,8 @@ import javafx.stage.Stage;
 
 
 public class Main extends Application {
-    MainScreen mainScreen;
+    private SceneManager sceneManager;
     private ImageManager imageManager;
-    private Scene scene;
 
     public static void main(String[] args) {
         Application.launch();
@@ -23,17 +23,12 @@ public class Main extends Application {
 
         imageManager = new ImageManager();
         stage.getIcons().add(imageManager.icon());
+        sceneManager = new SceneManager();
 
-        scene = new Scene(currentScene());
-        stage.setScene(scene);
+        stage.setScene(sceneManager.getScene());
 
         AudioManager.getAudioManager().playAudio();
 
         stage.show();
-    }
-
-    private BorderPane currentScene(){
-       BorderPane borderPane = new BorderPane();
-       return  borderPane;
     }
 }
