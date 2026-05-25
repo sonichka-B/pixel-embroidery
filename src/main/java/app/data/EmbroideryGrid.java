@@ -3,9 +3,9 @@ package app.data;
 import javafx.scene.paint.Color;
 
 public class EmbroideryGrid {
-    private final Color [][] grid;
-    private final int rows;
-    private final int cols;
+    private Color [][] grid;
+    private int rows;
+    private int cols;
     private final static int MAX= 30;
     private final static int MIN= 1;
 
@@ -47,5 +47,11 @@ public class EmbroideryGrid {
                 grid[i][j] = Color.WHITE;
             }
         }
+    }
+
+    public void setNewGrid(Color[][] newGrid, int newCols, int newRows){
+        this.grid = newGrid;
+        this.cols = newCols;
+        this.rows = newRows;
     }
 }

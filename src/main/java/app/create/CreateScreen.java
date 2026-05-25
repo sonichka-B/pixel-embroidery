@@ -4,6 +4,7 @@ import app.base.ImageManager;
 import app.base.MenuPanel;
 import app.base.SceneManager;
 import app.create.logic.DrawController;
+import app.create.logic.PatternProcessor;
 import app.data.EmbroideryGrid;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BorderPane;
@@ -18,6 +19,7 @@ public class CreateScreen {
     private  EmbroideryGrid embroideryGrid;
     private static int DEFAULT_GRID_SIZE = 30;
     private SceneManager sceneManager;
+    private PatternProcessor patternProcessor;
 
     public CreateScreen(SceneManager sceneManager){
         this.sceneManager = sceneManager;
@@ -34,12 +36,13 @@ public class CreateScreen {
         controlPanel = new ControlPanel(embroideryGrid, gridCanvas);
         imageManager = new ImageManager();
         mainBox.setBackground(new Background(imageManager.createBackgroundImage()));
+        patternProcessor = new PatternProcessor(embroideryGrid);
 
         mainBox.setTop(menuPanel.createToolBar());
         mainBox.setCenter(gridCanvas);
         mainBox.setBottom(controlPanel.addControlPanel());
         mainBox.setLeft(colorPanel.addColorPanel());
-        mainBox.setRight(techniquePanel.addTechniquePanel());
+        mainBox.setRight(techniquePanel.addTechniquePanel(patternProcessor, gridCanvas));
         return mainBox;
     }
 }

@@ -12,8 +12,14 @@ public class DrawController {
     public static boolean horizontalSwitch;
     public static boolean verticalSwitch;
     public static boolean absoluteSymmetry = false;
+    public static boolean duplicateMode = false;
 
     public DrawController(EmbroideryGrid embroideryGrid, GridCanvas gridCanvas, ColorPanel colorPanel) {
+        DrawController.horizontalSwitch = false;
+        DrawController.verticalSwitch = false;
+        DrawController.absoluteSymmetry = false;
+        DrawController.duplicateMode = false;
+
         this.embroideryGrid = embroideryGrid;
         this.gridCanvas = gridCanvas;
         this.colorPanel = colorPanel;
