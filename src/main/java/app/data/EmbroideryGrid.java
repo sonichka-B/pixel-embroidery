@@ -6,15 +6,14 @@ public class EmbroideryGrid {
     private Color [][] grid;
     private int rows;
     private int cols;
-    private final static int MAX= 30;
-    private final static int MIN= 1;
+    private final int originRows;
+    private final int originCols;
 
     public EmbroideryGrid(int rows, int cols){
-        if (rows>MAX || cols>MAX || rows<MIN || cols<MIN){
-            throw new IllegalArgumentException("кількість клітинок не може бути більше" + MAX+ " або менше "+MIN+"!");
-        }
         this.rows = rows;
         this.cols = cols;
+        this.originCols = cols;
+        this.originRows = rows;
         this.grid = new Color[rows][cols];
         clearGrid();
     }
@@ -53,5 +52,11 @@ public class EmbroideryGrid {
         this.grid = newGrid;
         this.cols = newCols;
         this.rows = newRows;
+    }
+    public void goBackToOriginalGrid(){
+        this.cols = originCols;
+        this.rows =originRows;
+        this.grid = new Color[rows][cols];
+        clearGrid();
     }
 }

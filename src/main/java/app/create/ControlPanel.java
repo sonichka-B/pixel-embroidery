@@ -67,6 +67,8 @@ public class ControlPanel {
             Optional<ButtonType> result = alert.showAndWait();
             if(result.isPresent() && result.get() == ButtonType.OK){
                 grid.clearGrid();
+                grid.goBackToOriginalGrid();
+                gridCanvas.goBackToOriginalSize();
                 gridCanvas.paint();
             }
         });

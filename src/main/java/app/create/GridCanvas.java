@@ -9,6 +9,7 @@ import javafx.scene.paint.Color;
 public class GridCanvas extends Canvas {
     private final EmbroideryGrid grid;
     private double cellSize = 20.0;
+    private final double originCellSize = 20.0;
 
     public GridCanvas(EmbroideryGrid grid) {
         this.grid = grid;
@@ -49,5 +50,8 @@ public class GridCanvas extends Canvas {
         this.cellSize = cellSize;
         this.setHeight(grid.getRows() * cellSize);
         this.setWidth(grid.getCols() * cellSize);
+    }
+    public void goBackToOriginalSize(){
+        setCellSize(originCellSize);
     }
 }
