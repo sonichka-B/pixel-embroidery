@@ -16,6 +16,7 @@ public class SettingsScreen {
 
     public BorderPane settingsWindow(){
         BorderPane box = new BorderPane();
+        box.setPrefWidth(500.0);
         imageManager = new ImageManager();
         box.setBackground(new Background(imageManager.settingsBackground()));
 

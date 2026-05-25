@@ -25,6 +25,7 @@ public class Main extends Application {
         stage.setTitle("Ukrainian embroidery application | Bordachenko Sofiia");
         stage.setHeight(800.0);
         stage.setWidth(1400.0);
+        stage.setResizable(false);
 
         imageManager = new ImageManager();
         stage.getIcons().add(imageManager.icon());

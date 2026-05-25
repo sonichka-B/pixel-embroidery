@@ -102,6 +102,8 @@ public class MenuPanel {
             BorderPane root = settingsScreen.settingsWindow();
             Scene setScene = new Scene(root);
             Stage setStage = new Stage();
+            setStage.setMinWidth(500.0);
+            setStage.setMinHeight(250.0);
             setStage.setTitle("Налаштування");
             setStage.setScene(setScene);
             setStage.getIcons().add(settingsIcon);
