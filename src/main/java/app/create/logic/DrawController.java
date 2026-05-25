@@ -11,6 +11,7 @@ public class DrawController {
     private final PatternProcessor patternProcessor;
     public static boolean horizontalSwitch;
     public static boolean verticalSwitch;
+    public static boolean absoluteSymmetry = false;
 
     public DrawController(EmbroideryGrid embroideryGrid, GridCanvas gridCanvas, ColorPanel colorPanel) {
         this.embroideryGrid = embroideryGrid;
@@ -37,10 +38,19 @@ public class DrawController {
     public void drawProcessor(double mouseX, double mouseY){
         int x = gridCanvas.getX(mouseX);
         int y = gridCanvas.getY(mouseY);
+
         embroideryGrid.setPixel(x, y,colorPanel.getCurrentColor());
 
-        if(horizontalSwitch) patternProcessor.applyHorizontalSymmetry(x,y,colorPanel.getCurrentColor());
-        if(verticalSwitch)patternProcessor.applyVerticalSymmetry(x, y, colorPanel.getCurrentColor());
+        if (absoluteSymmetry) {
+            patternProcessor.applyAbsoluteSymmetry(x, y, colorPanel.getCurrentColor());
+            patternProcessor.applyHorizontalSymmetry(x, y, colorPanel.getCurrentColor());
+            patternProcessor.applyVerticalSymmetry(x, y, colorPanel.getCurrentColor());
+
+        }else if(horizontalSwitch)
+            patternProcessor.applyHorizontalSymmetry(x,y,colorPanel.getCurrentColor());
+        else if(verticalSwitch)
+            patternProcessor.applyVerticalSymmetry(x, y, colorPanel.getCurrentColor());
+
 
         gridCanvas.paint();
     }

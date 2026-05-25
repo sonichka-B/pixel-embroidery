@@ -18,6 +18,11 @@ public class PatternProcessor {
         int newY = grid.getRows() -1-y;
         grid.setPixel(x, newY, color);
     }
+    public void applyAbsoluteSymmetry(int x, int y, Color color){
+        int newX = grid.getCols()-1-x;
+        int newY = grid.getRows() -1-y;
+        grid.setPixel(newX, newY, color);
+    }
     public void duplicateFragment(){
 
     }

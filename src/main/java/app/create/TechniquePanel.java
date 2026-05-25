@@ -27,10 +27,8 @@ public class TechniquePanel {
         CheckBox horSym = new CheckBox("Горизонтальна");
         horSym.setStyle("-fx-font-size: 30px;-fx-padding: 5px;-fx-text-fill: white;");
         horSym.setOnAction(actionEvent -> {
-            if(horSym.isSelected())
-                DrawController.horizontalSwitch = true;
-            else
-                DrawController.horizontalSwitch = false;
+            DrawController.horizontalSwitch = horSym.isSelected();
+            DrawController.absoluteSymmetry = DrawController.horizontalSwitch && DrawController.verticalSwitch;
         });
         return horSym;
     }
@@ -39,10 +37,8 @@ public class TechniquePanel {
         CheckBox verSym = new CheckBox("Вертикальна");
         verSym.setStyle("-fx-font-size: 30px;-fx-padding: 5px;-fx-text-fill: white;");
         verSym.setOnAction(actionEvent -> {
-            if(verSym.isSelected())
-                DrawController.verticalSwitch = true;
-            else
-                DrawController.verticalSwitch = false;
+            DrawController.verticalSwitch = verSym.isSelected();
+            DrawController.absoluteSymmetry = DrawController.horizontalSwitch && DrawController.verticalSwitch;
         });
         return verSym;
     }
