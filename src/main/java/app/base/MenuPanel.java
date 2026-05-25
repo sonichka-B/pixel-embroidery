@@ -76,6 +76,8 @@ public class MenuPanel {
             BorderPane root = tutorialScreen.tutorialWindow();
             Scene setScene = new Scene(root);
             Stage setStage = new Stage();
+            setStage.setMinWidth(500.0);
+            setStage.setMinHeight(250.0);
             setStage.setTitle("Туторіал");
             setStage.setScene(setScene);
             setStage.initModality(Modality.APPLICATION_MODAL); //enable action in main window unless you close settings window
