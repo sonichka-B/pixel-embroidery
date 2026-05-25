@@ -1,6 +1,5 @@
 package app.create;
 
-import app.create.logic.DrawController;
 import app.data.EmbroideryGrid;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;

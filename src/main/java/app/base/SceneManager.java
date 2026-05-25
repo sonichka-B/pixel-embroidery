@@ -2,7 +2,6 @@ package app.base;
 
 import app.create.CreateScreen;
 import javafx.scene.Scene;
-import javafx.scene.layout.BorderPane;
 
 public class SceneManager {
     private Scene scene;
