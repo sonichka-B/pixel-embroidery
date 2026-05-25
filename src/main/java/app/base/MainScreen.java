@@ -2,11 +2,9 @@ package app.base;
 
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.canvas.Canvas;
 import javafx.scene.control.Label;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.TextAlignment;
@@ -16,19 +14,25 @@ public class MainScreen {
     private ImageManager imageManager;
     private MenuPanel menuPanel;
     private SceneManager sceneManager;
+    private NameGenerator nameGenerator;
 
     public MainScreen(SceneManager sceneManager){
         this.sceneManager = sceneManager;
     }
+
     public BorderPane showMainScreen(){
         BorderPane mainMenu = new BorderPane();
 
         imageManager = new ImageManager();
         menuPanel = new MenuPanel(sceneManager);
+        nameGenerator = new NameGenerator();
 
         mainMenu.setBackground(new Background(imageManager.backgroundImage()));
         mainMenu.setTop(menuPanel.addToolBar());
-        mainMenu.setCenter(name());
+        mainMenu.setLeft(name());
+        StackPane rightPane = new StackPane(nameGenerator.drawOrnament());
+        rightPane.setAlignment(Pos.CENTER);
+        mainMenu.setRight(rightPane);
 
         return  mainMenu;
     }
@@ -42,7 +46,7 @@ public class MainScreen {
     public Label author(){
         Label authorN = new Label("Бордаченко Софія");
         authorN.setFont(Font.font("Arial", 30.0));
-        authorN.setTextFill(Color.GRAY);
+        authorN.setTextFill(Color.BLACK);
         return authorN;
     }
 
